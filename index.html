@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Transforma imagens em bordado e confere arquivos antes de levar para a máquina.">
+  <title>Borda Fácil</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-192.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <svg hidden aria-hidden="true">
+    <symbol id="i-imagem" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l5-6 4 5 3-3 6 6"/><circle cx="16" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-conferir" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol>
+    <symbol id="i-arquivo" viewBox="0 0 24 24"><path d="M3 6h6l2 3h10v10H3z"/></symbol>
+    <symbol id="i-salvar" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-mandar" viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7zM11 14 21 3"/></symbol>
+    <symbol id="i-mudar" viewBox="0 0 24 24"><path d="M4 20v-4L16 4l4 4L8 20zM13 7l4 4"/></symbol>
+    <symbol id="i-pendrive" viewBox="0 0 24 24"><path d="M7 9h10v12H7zM9 9V3h6v6M11 6h.1M13 6h.1"/></symbol>
+    <symbol id="i-apagar" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-vazio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="i-marcado" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-tamanho" viewBox="0 0 24 24"><path d="M4 20 20 4M4 13v7h7M13 4h7v7"/></symbol>
+    <symbol id="i-cores" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M8 3v18M16 3v18M8 8l8-2M8 13l8-2M8 18l8-2"/></symbol>
+    <symbol id="i-bastidor" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="5"/><path d="M10 5V2h4v3"/></symbol>
+    <symbol id="i-fundo" viewBox="0 0 24 24"><path d="m8 20-5-5L14 4l6 6-10 10zM8 10l6 6M10 20h11"/></symbol>
+    <symbol id="i-contorno" viewBox="0 0 24 24"><path stroke-dasharray="3 4" d="M4 4h16v16H4z"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 10v5m0 2.5v.5"/></symbol>
+    <symbol id="i-erro" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+
+  <main>
+    <section id="tela-inicio">
+      <h1 tabindex="-1">Olá, Maria</h1>
+      <p>O que você quer fazer agora?</p>
+      <div class="acoes">
+        <button class="botao" data-ir="bordados" type="button"><svg aria-hidden="true"><use href="#i-lista"/></svg><span>Meus bordados</span></button>
+        <button class="botao" data-ir="conferir" type="button"><svg aria-hidden="true"><use href="#i-conferir"/></svg><span>Conferir um arquivo de bordado</span></button>
+        <button class="botao principal" data-ir="imagem" type="button"><svg aria-hidden="true"><use href="#i-imagem"/></svg><span>Fazer bordado de uma imagem</span></button>
+      </div>
+    </section>
+
+    <section id="tela-imagem" hidden>
+      <h1 tabindex="-1">Escolha a imagem</h1>
+      <p>Pode ser uma imagem da galeria ou um print da tela.</p>
+      <p><strong>Fica bom:</strong> nomes, frases e desenhos simples, de poucas cores e fundo liso.</p>
+      <p><strong>Não fica bom:</strong> foto de pessoa, sombra e desenho cheio de detalhes.</p>
+      <div class="acoes">
+        <button class="botao" data-voltar type="button"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Voltar</span></button>
+        <button class="botao principal" data-escolher="imagem" type="button"><svg aria-hidden="true"><use href="#i-imagem"/></svg><span>Escolher da galeria</span></button>
+      </div>
+    </section>
+
+    <section id="tela-previa" hidden>
+      <h1 tabindex="-1">Vai ficar assim</h1>
+      <p class="aviso" id="complexa" hidden>Esse desenho tem muitos detalhes. O bordado pode ficar pesado ou simples demais. Para desenho assim, costuma ficar melhor comprar o bordado pronto.</p>
+      <div class="quadro"><canvas id="previa" role="img" aria-label="Desenho de como o bordado vai ficar"></canvas></div>
+      <dl id="dados-previa"></dl>
+      <label for="nome">Nome do bordado</label>
+      <input id="nome" type="text" maxlength="60" autocomplete="off">
+      <div class="acoes">
+        <button class="botao" data-voltar type="button"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Voltar</span></button>
+        <button class="botao" data-ir="ajustes" type="button"><svg aria-hidden="true"><use href="#i-mudar"/></svg><span>Quero mudar algo</span></button>
+        <button class="botao principal" id="fazer" type="button"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Está bom, pode fazer</span></button>
+      </div>
+    </section>
+
+    <section id="tela-ajustes" hidden>
+      <h1 tabindex="-1">O que você quer mudar?</h1>
+      <div class="lista" id="lista-ajustes"></div>
+      <div class="acoes">
+        <button class="botao principal" data-voltar type="button"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Voltar e ver o bordado</span></button>
+      </div>
+    </section>
+
+    <section id="tela-ajuste" hidden>
+      <h1 tabindex="-1" id="ajuste-titulo"></h1>
+      <div class="quadro menor"><canvas id="previa-ajuste" role="img" aria-label="Desenho de como o bordado vai ficar"></canvas></div>
+      <p class="valor" id="ajuste-valor" role="status"></p>
+      <div class="lista" id="ajuste-opcoes"></div>
+      <div class="acoes">
+        <button class="botao" data-voltar type="button"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Voltar</span></button>
+        <button class="botao principal" id="ajuste-pronto" type="button"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Está bom assim</span></button>
+      </div>
+    </section>
+
+    <section id="tela-conferir" hidden>
+      <h1 tabindex="-1">Escolha o arquivo</h1>
+      <p>Toque no botão verde e procure o bordado no celular.</p>
+      <p>O nome dele termina em <strong>.PES</strong> ou <strong>.DST</strong>.</p>
+      <div class="acoes">
+        <button class="botao" data-voltar type="button"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Voltar</span></button>
+        <button class="botao principal" data-escolher="arquivo" type="button"><svg aria-hidden="true"><use href="#i-arquivo"/></svg><span>Escolher arquivo</span></button>
+      </div>
+    </section>
+
+    <section id="tela-resultado" hidden>
+      <div class="resultado" id="resultado">
+        <svg aria-hidden="true"><use id="resultado-icone" href="#i-ok"/></svg>
+        <h1 tabindex="-1" id="resultado-titulo"></h1>
+      </div>
+      <ul class="problemas" id="problemas"></ul>
+      <p class="aviso" id="nao-guardou" hidden>Não consegui guardar em "Meus bordados". Salve no celular agora para não perder.</p>
+      <p class="aviso" id="salvo" role="status" hidden>Pronto! Procure o arquivo na pasta <strong>Downloads</strong> do celular.</p>
+      <div class="aviso" id="passos-whatsapp" role="status" hidden>
+        <p>Salvei o bordado no celular. Agora mande assim:</p>
+        <ol>
+          <li>Abra a conversa no WhatsApp.</li>
+          <li>Toque no clipe e depois em <strong>Documento</strong>.</li>
+          <li>Escolha <strong class="nome-do-arquivo"></strong></li>
+        </ol>
+      </div>
+      <div class="quadro"><canvas id="previa-resultado" role="img" aria-label="Desenho do bordado"></canvas></div>
+      <dl id="dados"></dl>
+      <div class="lista" id="mais-acoes">
+        <button class="botao" data-ir="pendrive" type="button"><svg aria-hidden="true"><use href="#i-pendrive"/></svg><span>Como passar para o pendrive</span></button>
+        <button class="botao" id="salvar-dst" type="button"><svg aria-hidden="true"><use href="#i-salvar"/></svg><span>Salvar em .DST (outra máquina)</span></button>
+        <button class="botao" id="apagar" type="button"><svg aria-hidden="true"><use href="#i-apagar"/></svg><span>Apagar este bordado</span></button>
+        <button class="botao" data-ir="inicio" type="button"><svg aria-hidden="true"><use href="#i-inicio"/></svg><span>Ir para o início</span></button>
+      </div>
+      <div class="acoes">
+        <button class="botao" data-voltar type="button"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Voltar</span></button>
+        <button class="botao" id="mandar" type="button"><svg aria-hidden="true"><use href="#i-mandar"/></svg><span>Mandar pelo WhatsApp</span></button>
+        <button class="botao principal" id="salvar" type="button"><svg aria-hidden="true"><use href="#i-salvar"/></svg><span>Salvar no celular</span></button>
+        <button class="botao principal" id="outro" data-escolher="arquivo" type="button"><svg aria-hidden="true"><use href="#i-arquivo"/></svg><span>Escolher outro arquivo</span></button>
+      </div>
+    </section>
+
+    <section id="tela-pendrive" hidden>
+      <h1 tabindex="-1">Como passar para o pendrive</h1>
+      <ol class="passos">
+        <li>Toque em <strong>Salvar no celular</strong>.</li>
+        <li>Ligue o pendrive no celular com o adaptador.</li>
+        <li>Abra o aplicativo <strong>Arquivos</strong> ou <strong>Meus Arquivos</strong>.</li>
+        <li>Entre em <strong>Downloads</strong>.</li>
+        <li>Segure o dedo em cima de <strong class="nome-do-arquivo"></strong></li>
+        <li>Toque em <strong>Copiar</strong>, entre no pendrive e toque em <strong>Copiar aqui</strong>.</li>
+        <li>Espere terminar, tire o pendrive e coloque na máquina.</li>
+      </ol>
+      <p>Não mude o nome do arquivo. É esse nome que a máquina entende.</p>
+      <div class="acoes"><button class="botao principal" data-voltar type="button"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Voltar</span></button></div>
+    </section>
+
+    <section id="tela-bordados" hidden>
+      <h1 tabindex="-1">Meus bordados</h1>
+      <p id="sem-bordados" hidden>Você ainda não fez nenhum bordado aqui.</p>
+      <div class="lista" id="lista-bordados"></div>
+      <div class="acoes">
+        <button class="botao" data-voltar type="button"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Voltar</span></button>
+        <button class="botao principal" data-ir="imagem" type="button"><svg aria-hidden="true"><use href="#i-imagem"/></svg><span>Fazer bordado de uma imagem</span></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="faixa" id="trabalhando" role="status" hidden>Estou preparando o bordado. Espere um pouquinho.</div>
+
+  <dialog id="confirmar" aria-labelledby="confirmar-titulo">
+    <h1 id="confirmar-titulo">Apagar este bordado?</h1>
+    <p>Ele some de "Meus bordados". Não dá para desfazer.</p>
+    <div class="lista">
+      <button class="botao" id="nao-apagar" autofocus type="button"><svg aria-hidden="true"><use href="#i-voltar"/></svg><span>Não, quero guardar</span></button>
+      <button class="botao perigo" id="sim-apagar" type="button"><svg aria-hidden="true"><use href="#i-apagar"/></svg><span>Sim, apagar</span></button>
+    </div>
+  </dialog>
+
+  <dialog id="mensagem" aria-labelledby="mensagem-texto">
+    <p id="mensagem-texto"></p>
+    <button class="botao principal" id="entendi" type="button"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Entendi</span></button>
+  </dialog>
+
+  <input type="file" id="imagem" accept="image/*" hidden>
+  <!-- Sem "accept": o Android não conhece .PES e deixaria o arquivo bloqueado. -->
+  <input type="file" id="arquivo" hidden>
+  <noscript>Para usar o Borda Fácil, ligue o JavaScript no navegador.</noscript>
+</body>
+</html>

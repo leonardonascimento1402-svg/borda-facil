@@ -1,0 +1,112 @@
+:root {
+  --texto: #14171a;
+  --fundo: #ffffff;
+  --verde: #14532d;
+  --verde-claro: #dcf5e4;
+  --amarelo-claro: #fff0b8;
+  --vermelho: #7f1d1d;
+  --vermelho-claro: #fde2e0;
+  --linha: #6b7280;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  /* rem: respeita a letra maior escolhida no celular (1.375rem = 22px) */
+  font: 1.375rem/1.45 system-ui, Roboto, sans-serif;
+}
+
+main { max-width: 40rem; margin: 0 auto; }
+
+section {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1.25rem 1.25rem 0;
+}
+
+h1 { margin: 0 0 0.75rem; font-size: 2.125rem; line-height: 1.2; }
+h1:focus { outline: none; }
+p { margin: 0 0 1rem; }
+strong { overflow-wrap: anywhere; }
+
+.acoes {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 1rem 0 1.25rem;
+  background: var(--fundo);
+}
+
+.botao {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 3px solid var(--texto);
+  border-radius: 1rem;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.botao.principal { min-height: 5.5rem; border-color: var(--verde); background: var(--verde); color: #fff; font-size: 1.5rem; }
+.botao:focus-visible { outline: 4px solid #1d4ed8; outline-offset: 3px; }
+
+svg { flex: none; width: 2.5rem; height: 2.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.resultado { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding: 1.25rem; border-radius: 1rem; }
+.resultado h1 { margin: 0; }
+.resultado svg { width: 4rem; height: 4rem; }
+.resultado.ok { background: var(--verde-claro); color: var(--verde); }
+.resultado.aviso { background: var(--amarelo-claro); }
+.resultado.erro { background: var(--vermelho-claro); color: var(--vermelho); }
+
+.problemas { margin: 0 0 1rem; padding: 0; list-style: none; }
+.problemas li { padding: 0.75rem 0; border-bottom: 2px solid var(--linha); font-weight: 700; }
+
+dl { margin: 0 0 1rem; }
+dl div { padding: 0.5rem 0; }
+dt { font-size: 1.375rem; }
+dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+
+.aviso { padding: 1rem; border: 3px solid var(--texto); border-radius: 1rem; background: var(--amarelo-claro); }
+.aviso { scroll-margin-top: 1rem; }
+.aviso p { margin: 0; }
+ol { margin: 0 0 1rem; padding-left: 1.75rem; }
+.passos li { padding: 0.5rem 0; }
+
+.lista { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+.botao span { min-width: 0; overflow-wrap: anywhere; }
+.botao small { display: block; font-size: 1.375rem; font-weight: 400; }
+.botao img { flex: none; width: 5.5rem; height: 5.5rem; border-radius: 0.5rem; object-fit: contain; background: #e6dfd0; }
+.botao[aria-pressed="true"] { border-color: var(--verde); background: var(--verde-claro); }
+.botao.perigo { border-color: var(--vermelho); background: var(--vermelho); color: #fff; }
+.botao:disabled { border-style: dashed; cursor: default; }
+
+.quadro { margin-bottom: 1rem; text-align: center; }
+.quadro canvas { max-width: 100%; max-height: 50vh; border: 3px solid var(--texto); border-radius: 0.5rem; }
+.quadro.menor { margin-bottom: 0.5rem; }
+.quadro.menor canvas { max-height: 20vh; }
+.valor { margin-bottom: 0.5rem; font-size: 1.5rem; font-weight: 700; text-align: center; }
+
+label { font-weight: 700; }
+input[type="text"] { width: 100%; min-height: 4rem; margin: 0.25rem 0 1rem; padding: 0.5rem 1rem; border: 3px solid var(--texto); border-radius: 1rem; background: var(--fundo); color: var(--texto); font: inherit; }
+input[type="text"]:focus-visible { outline: 4px solid #1d4ed8; outline-offset: 3px; }
+
+.faixa { position: fixed; inset: 0 0 auto; z-index: 1; padding: 1rem 1.25rem; background: var(--texto); color: #fff; font-weight: 700; text-align: center; }
+
+dialog { width: min(36rem, calc(100vw - 2rem)); padding: 1.25rem; border: 3px solid var(--texto); border-radius: 1rem; color: var(--texto); }
+dialog::backdrop { background: rgb(0 0 0 / 60%); }

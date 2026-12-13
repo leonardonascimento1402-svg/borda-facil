@@ -1,0 +1,11 @@
+{
+  "name": "borda-facil",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Confere e prepara arquivos de bordado .PES e .DST, 100% no aparelho.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

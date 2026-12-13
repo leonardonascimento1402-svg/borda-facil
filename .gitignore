@@ -1,0 +1,30 @@
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+
+# Temporários, caches e segredos
+node_modules/
+__pycache__/
+*.log
+*.tmp
+.cache/
+coverage/
+.env*
+.vercel/
+
+# Bordados e imagens de clientes nunca vão para a internet.
+# Só entram os arquivos de teste e os ícones do app.
+*.[pP][eE][sS]
+*.[dD][sS][tT]
+*.[zZ][iI][pP]
+*.[pP][dD][fF]
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[wW][eE][bB][pP]
+!tests/referencia/*.pes
+!tests/referencia/*.dst
+!icones/*.png
